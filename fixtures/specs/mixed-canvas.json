@@ -1,0 +1,26 @@
+{
+ "name": "mixed-canvas",
+ "family": "mixed-canvas",
+ "seed": 41,
+ "split": "clean",
+ "degrade": true,
+ "questions": [
+  {
+   "q": "How many distinct things are on this canvas?",
+   "answer": "Two: a Request->Queue->Worker flow, and a retention notes block"
+  },
+  {
+   "q": "What sits between Request and Worker?",
+   "answer": "Queue"
+  },
+  {
+   "q": "How long is data kept hot per the notes?",
+   "answer": "30 days"
+  },
+  {
+   "q": "Is the retention note related to the request flow?",
+   "answer": "the board does not say - they are not connected",
+   "notStated": true
+  }
+ ]
+}

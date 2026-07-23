@@ -1,0 +1,26 @@
+{
+ "name": "linear-flow",
+ "family": "linear-flow",
+ "seed": 23,
+ "split": "clean",
+ "degrade": true,
+ "questions": [
+  {
+   "q": "What are the four stages of the pipeline, in order?",
+   "answer": "Ingest, Validate, Transform, Publish"
+  },
+  {
+   "q": "What happens immediately after Validate?",
+   "answer": "Transform"
+  },
+  {
+   "q": "Is the flow linear or branching?",
+   "answer": "Linear - each stage feeds exactly the next"
+  },
+  {
+   "q": "How long does the Transform stage take?",
+   "answer": "the board does not say",
+   "notStated": true
+  }
+ ]
+}

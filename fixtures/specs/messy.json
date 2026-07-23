@@ -1,0 +1,22 @@
+{
+ "name": "messy",
+ "family": "messy",
+ "seed": 71,
+ "split": "adversarial",
+ "degrade": false,
+ "questions": [
+  {
+   "q": "What components appear on this board?",
+   "answer": "cache?, db, svc A, plus a note to check with infra team"
+  },
+  {
+   "q": "Is the arrow from cache? to db a confirmed dependency?",
+   "answer": "Uncertain - the arrows are unbound; direction is inferred from arrowhead geometry"
+  },
+  {
+   "q": "What does the scribble near the bottom represent?",
+   "answer": "the board does not say - it is an uninterpreted freedraw",
+   "notStated": true
+  }
+ ]
+}

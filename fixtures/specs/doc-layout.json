@@ -1,0 +1,26 @@
+{
+ "name": "doc-layout",
+ "family": "doc-layout",
+ "seed": 11,
+ "split": "clean",
+ "degrade": true,
+ "questions": [
+  {
+   "q": "What is the masthead / title of this page?",
+   "answer": "THE DAILY BUILD"
+  },
+  {
+   "q": "In reading order, which column mentions buckets?",
+   "answer": "The second column (Buckets: obs, inf, drop)"
+  },
+  {
+   "q": "What are deploys gated on?",
+   "answer": "Evals"
+  },
+  {
+   "q": "Who is the author of this page?",
+   "answer": "the board does not say",
+   "notStated": true
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "iteration": 1,
+ "corpus": "corpus",
+ "workspace": "workspace",
+ "with": {
+  "name": "stub",
+  "cmd": "python3 -m excalikit.stubconvert {scene} {outdir}"
+ },
+ "without": {
+  "name": "naive-baseline",
+  "cmd": "python3 -m excalikit.stubconvert {scene} {outdir} --mode naive"
+ },
+ "assertions": {
+  "linear-flow": [
+   "file:document.md",
+   "file:ir.json",
+   "contains:Ingest"
+  ],
+  "colour-decoy": [
+   "file:document.md",
+   "contains:Orders"
+  ]
+ },
+ "deterministic_check": true,
+ "include_locked": false
+}

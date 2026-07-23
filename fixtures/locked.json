@@ -1,0 +1,7 @@
+{
+ "locked": [
+  "nested-containment",
+  "messy"
+ ],
+ "rationale": "Excluded from iteration runs from the start so the corpus keeps an untouched measurement: one clean fixture (nested-containment) and one adversarial (messy). Run them only via include_locked=true as a periodic regression check; never tune on them."
+}
