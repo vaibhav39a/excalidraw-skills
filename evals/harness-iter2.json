@@ -1,0 +1,27 @@
+{
+ "iteration": 2,
+ "corpus": "corpus",
+ "workspace": "workspace",
+ "with": {
+  "name": "extract-pipeline",
+  "cmd": "python3 -m excalikit.extract.pipeline {scene} {outdir}"
+ },
+ "without": {
+  "name": "stub-previous-version",
+  "cmd": "python3 -m excalikit.stubconvert {scene} {outdir}"
+ },
+ "assertions": {
+  "linear-flow": [
+   "contains:Ingest",
+   "contains:```mermaid"
+  ],
+  "messy": [
+   "contains:freedraw"
+  ],
+  "colour-decoy": [
+   "contains:Orders"
+  ]
+ },
+ "deterministic_check": true,
+ "include_locked": false
+}
