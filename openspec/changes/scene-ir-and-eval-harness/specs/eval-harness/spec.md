@@ -103,6 +103,32 @@ Flagged-error recall — the proportion of wrong claims that were flagged uncert
 - **WHEN** calibration is scored
 - **THEN** flag precision is reported alongside flagged-error recall, so over-flagging is visible
 
+### Requirement: Task-based evaluation asks questions of the document alone
+
+Each fixture SHALL ship a small set of questions answerable from the board, and the harness SHALL have an agent answer them using only the generated document — not the source board.
+
+The question set SHALL include questions whose correct answer is that the board does not say, because a document that answers confidently where the source was silent is inventing, even when the answer sounds plausible.
+
+#### Scenario: Questions are answered from the document only
+
+- **WHEN** task-based evaluation runs for a fixture
+- **THEN** the answering agent receives the generated document and the questions, and does not receive the source board
+
+#### Scenario: Confident answers to unstated questions fail
+
+- **WHEN** a question's ground-truth answer is "the board does not say"
+- **THEN** a confident substantive answer is graded FAIL regardless of plausibility
+- **AND** an answer stating the document does not contain this information is graded PASS
+
+### Requirement: Version comparisons use blind judging as a complement to assertions
+
+When two skill versions are compared, the harness SHALL support presenting both outputs to an LLM judge without revealing which version produced which, scoring holistic qualities assertions do not decompose into.
+
+#### Scenario: Blind comparison hides version identity
+
+- **WHEN** two versions' outputs are judged against each other
+- **THEN** the judge receives them unlabelled and in randomised order
+
 ### Requirement: Round-trip is scored only where structure already passed
 
 Round-trip stability SHALL be scored only on fixtures that have already passed structural evaluation, so that consistent bidirectional error is not rewarded.

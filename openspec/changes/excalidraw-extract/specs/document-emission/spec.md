@@ -45,6 +45,12 @@ A crop SHALL NOT re-lay-out, realign, or restyle elements. Any redrawn or normal
 - **THEN** it embeds it as an image reference that renders in standard markdown viewers
 - **AND** the crop retains its embedded scene payload
 
+#### Scenario: Crop carries the file payloads of its image elements
+
+- **WHEN** a region containing image elements is cropped
+- **THEN** the crop's scene payload includes the `files` entries those elements reference
+- **AND** a crop whose image elements reference absent file entries fails the fidelity check
+
 ### Requirement: Text is reproduced verbatim in the body
 
 Text drawn from the board SHALL appear in the document exactly as written, without correction, paraphrase, or completion.
@@ -86,6 +92,36 @@ The document SHALL NOT report an overall accuracy or confidence percentage.
 - **WHEN** the document is emitted
 - **THEN** it contains no statement of overall accuracy or percentage of success
 - **AND** coverage figures, where reported, are described as accounting for elements rather than as correctness
+
+### Requirement: The Scene IR is emitted alongside the document
+
+Extraction SHALL save the Scene IR as an artifact next to the document, not discard it as internal state. The document is the human-facing rendering; the IR is the agent-facing one; both come from the same extraction.
+
+#### Scenario: Both artifacts are produced
+
+- **WHEN** an extraction run completes
+- **THEN** the output contains the markdown document, the region crops, and the Scene IR file
+
+#### Scenario: The IR and the document agree
+
+- **WHEN** both artifacts are emitted
+- **THEN** every claim in the document is present in the IR with the same bucket
+- **AND** a document claim absent from the IR is a validation failure
+
+### Requirement: Output is stable under re-extraction of a changed board
+
+Boards are living documents that will be re-extracted after edits. Extraction SHALL be deterministic for an unchanged board, and SHALL anchor regions on stable identifiers — frame names and ids, group ids, and element ids — so that re-running on an edited board changes only the sections whose source regions changed.
+
+#### Scenario: Unchanged board reproduces its document
+
+- **WHEN** extraction runs twice on the same board
+- **THEN** the emitted document, crops, and IR are identical
+
+#### Scenario: A local edit produces a local diff
+
+- **WHEN** a board is re-extracted after an edit confined to one region
+- **THEN** sections and crops for unedited regions are unchanged
+- **AND** region identity is preserved by stable identifiers rather than by position in the reading order
 
 ### Requirement: The document header carries provenance and coverage
 

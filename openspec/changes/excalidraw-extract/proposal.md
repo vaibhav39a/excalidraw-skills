@@ -10,6 +10,9 @@ An Excalidraw board holding an architecture diagram and its explanation is legib
 - **Three buckets in the output** — observed, inferred, and not-interpreted, with every source element in exactly one.
 - **Uncertainty as a product feature** — a "Needs review" section listing specific low-confidence claims with their basis, and an "Alternative readings" section naming runner-up interpretations.
 - **Colour handled with a legend rule and a decoy rule** — colour meaning is inference unless a legend on the canvas declares it, and decorative colour must produce no claims at all.
+- **The Scene IR ships with the document** — the IR is saved alongside the markdown as the agent-facing artifact, not discarded as internal state. The document serves humans; the IR serves agents; one extraction produces both.
+- **One board, one document** — each board becomes its own document. Merging related boards into one cross-linked document is deliberately out of scope for now; complexity is added later if needed.
+- **Boards are living** — the same board will be re-extracted after edits. Output is deterministic and anchored on stable identifiers, so re-running on a changed board produces a diff proportional to what changed on the canvas rather than a rewrite.
 
 ## Capabilities
 

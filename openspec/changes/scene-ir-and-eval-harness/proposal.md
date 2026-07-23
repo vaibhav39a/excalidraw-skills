@@ -8,7 +8,7 @@ This change builds the measuring instrument and the contract, before either skil
 
 - **Scene IR** — one intermediate representation both future skills bind to. Extraction produces it; generation consumes it. Ground truth for every fixture is expressed in it, so the corpus spec and the IR spec are the same artifact.
 - **Bucket vocabulary** — every source element is classified `observed`, `inferred`, or `dropped`, exactly one bucket each. Defined here because both skills and every metric depend on it.
-- **Seed fixture corpus** — approximately 6 generated boards spanning the most distinct layout families, each emitted from a spec so ground truth exists by construction. Deliberately small; the corpus grows only in response to observed failures.
+- **Seed fixture corpus** — approximately 7 generated boards spanning the most distinct layout families, each emitted from a spec so ground truth exists by construction — including both colour poles: a decoy where colour means nothing and a legend-declared fixture where colour meaning must be extracted. Each fixture ships a question set for task-based evaluation, including at least one question whose correct answer is that the board does not say. Deliberately small; the corpus grows only in response to observed failures.
 - **Eval harness** — with-skill / without-skill baseline runs, per-iteration workspaces, script-level checks, ground-truth metrics, and a scorecard that refuses to average across tiers.
 - **Honesty invariants** — coverage and fidelity are mechanically checkable and may be claimed at 100%. Interpretation accuracy is not provable and must never be reported as a single number.
 

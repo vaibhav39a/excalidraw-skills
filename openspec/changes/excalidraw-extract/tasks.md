@@ -11,6 +11,7 @@
 - [ ] 2.1 Wire the unwrap utility from the IR change as the single entry point for both file forms
 - [ ] 2.2 Implement loud failure reporting naming the stage that failed
 - [ ] 2.3 Wire scene and region rendering for the image channel
+- [ ] 2.4 Carry image elements and their `files` entries through ingest; place orphaned image references in the dropped bucket
 
 ## 3. Segmentation
 
@@ -39,18 +40,22 @@
 
 - [ ] 6.1 Implement element subsetting per region with coordinates preserved
 - [ ] 6.2 Compute the viewBox and emit `.excalidraw.svg` retaining the embedded payload
-- [ ] 6.3 Implement the crop fidelity check: every crop element matches the source by id, version, and properties
-- [ ] 6.4 Verify crops render in a standard markdown viewer
+- [ ] 6.3 Include the `files` entries referenced by a crop's image elements in the crop payload
+- [ ] 6.4 Implement the crop fidelity check: every crop element matches the source by id, version, and properties, and referenced file entries are present
+- [ ] 6.5 Verify crops render in a standard markdown viewer
 
 ## 7. Document emission
 
 - [ ] 7.1 Emit the header: source, element count, region count, ordering rule, element accounting
 - [ ] 7.2 Emit body sections in reading order with verbatim text and embedded crops
-- [ ] 7.3 Emit structural representation per region, validating any mermaid parses
+- [ ] 7.3 Emit structural representation per region, validating mermaid with a real parser (`@mermaid-js/parser` or `mmdc`), not by eyeballing
 - [ ] 7.4 Emit the Inferred section with per-claim basis
 - [ ] 7.5 Emit the Not interpreted section with element type and position
 - [ ] 7.6 Emit Needs review and Alternative readings
 - [ ] 7.7 Assert no global accuracy or confidence percentage appears anywhere in the output
+- [ ] 7.8 Save the Scene IR alongside the document and verify document claims agree with IR buckets
+- [ ] 7.9 Anchor sections and crops on stable identifiers; verify an unchanged board reproduces its document byte-identically
+- [ ] 7.10 Verify a single-region edit changes only that region's section and crop on re-extraction
 
 ## 8. Evaluation
 

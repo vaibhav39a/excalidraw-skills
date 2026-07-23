@@ -18,7 +18,8 @@
 - [ ] 3.2 Implement seeded, deterministic scene emission from a fixture spec
 - [ ] 3.3 Implement layout templates in code for the six seed families
 - [ ] 3.4 Emit Scene IR ground truth alongside each fixture, marking which facts are explicit and which are left to inference
-- [ ] 3.5 Verify determinism: two runs at the same seed produce byte-identical scenes
+- [ ] 3.5 Include a question set with ground-truth answers in the fixture spec format, with at least one "the board does not say" question per fixture
+- [ ] 3.6 Verify determinism: two runs at the same seed produce byte-identical scenes
 
 ## 4. Seed corpus
 
@@ -27,10 +28,11 @@
 - [ ] 4.3 Author fixture spec: nested containment
 - [ ] 4.4 Author fixture spec: mixed multi-diagram canvas
 - [ ] 4.5 Author fixture spec: colour decoy, ground truth asserting no colour claim is correct
-- [ ] 4.6 Author fixture spec: deliberately messy board
-- [ ] 4.7 Implement the degradation passes (strip `frameId`, strip `groupIds`, unbind arrows, jitter coordinates)
-- [ ] 4.8 Implement the corpus self-consistency check asserting each scene satisfies its own spec
-- [ ] 4.9 Render the corpus to images and review a sample by eye
+- [ ] 4.6 Author fixture spec: legend-declared colour, ground truth requiring the colour mapping to be extracted as observed
+- [ ] 4.7 Author fixture spec: deliberately messy board
+- [ ] 4.8 Implement the degradation passes (strip `frameId`, strip `groupIds`, unbind arrows, jitter coordinates)
+- [ ] 4.9 Implement the corpus self-consistency check asserting each scene satisfies its own spec
+- [ ] 4.10 Render the corpus to images and review a sample by eye
 
 ## 5. Eval harness — runner
 
@@ -47,7 +49,9 @@
 - [ ] 6.3 Implement over-claiming metrics: hallucination rate, decoy susceptibility, asymmetrically weighted bucket misplacement
 - [ ] 6.4 Implement calibration scoring: the confidence-by-correctness matrix, flagged-error recall, flag precision
 - [ ] 6.5 Implement round-trip scoring gated on prior structural pass
-- [ ] 6.6 Emit `grading.json` with per-assertion evidence
+- [ ] 6.6 Implement task-based grading: answer fixture questions from the document alone, failing confident answers to "not stated" questions
+- [ ] 6.7 Implement blind version-to-version comparison with unlabelled, order-randomised outputs
+- [ ] 6.8 Emit `grading.json` with per-assertion evidence
 
 ## 7. Eval harness — reporting
 

@@ -75,6 +75,12 @@ The inverse rule matters as much: where colour shows no pattern, the correct beh
 
 A percentage tells the reader to worry. A runner-up interpretation tells them what to check and what the answer would be if the skill chose wrong. Where two archetypes score closely, reporting both is more actionable than reporting a lower confidence on one.
 
+### Boards are living, so identity is anchored, not positional
+
+The same board will be re-extracted after edits. If section identity derived from reading-order position, inserting one region would renumber every section and crop after it, making each re-extraction look like a rewrite. Anchoring on stable identifiers — frame ids and names, group ids, element ids — keeps the diff proportional to the edit. Determinism for an unchanged board is the degenerate case of the same property.
+
+One board still produces one document; merging related boards is deferred complexity, recorded as a scope decision in the proposal.
+
 ### Skill structure
 
 Following `writing-great-skills`: the Scene IR and bucket vocabulary are needed by every path and stay in `SKILL.md`; unwrapping, archetype rules, and colour rules are reached only by some paths and sit behind context pointers. Leading words carry the concepts that recurred throughout design — *crop*, *bucket*, *legend*, *decoy*, *wild* — each replacing a paragraph of explanation with a token.
@@ -92,3 +98,4 @@ Following `writing-great-skills`: the Scene IR and bucket vocabulary are needed 
 - Does the image channel measurably improve segmentation and ordering enough to justify its cost? Testable once the harness runs — measure with and without it.
 - Should low-confidence claims be marked inline in the body as well as listed in Needs review, or does inline marking add noise without adding information?
 - When a region's archetype is ambiguous, is it better to emit the top reading with the runner-up noted, or to emit neither and defer to the reader?
+- When a document has been hand-edited after extraction and the board then changes, does re-extraction overwrite, refuse, or attempt a merge? Deferred until re-extraction is real; the stable-anchor requirement keeps all three options open.

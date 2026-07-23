@@ -31,7 +31,7 @@ Two skills are planned on top of this: extraction (board → document) and gener
 
 **Non-Goals:**
 - Any converter implementation. This change ships no extraction and no generation.
-- A large corpus. Six fixtures, grown on demand.
+- A large corpus. Seven seed fixtures, grown on demand.
 - A single accuracy number. Explicitly refused.
 - Pixel-level round-trip fidelity. Impossible by construction.
 
