@@ -41,6 +41,26 @@
     "file:document.md",
     "contains:Orders"
    ]
+  },
+  {
+   "id": 4,
+   "prompt": "draw this as an excalidraw board: a pipeline where Ingest feeds Validate feeds Publish, plus a note saying 'ship weekly'",
+   "expected_output": "A board with three bound-arrow-connected boxes in a named frame, the note as text, no invented edges to the note",
+   "assertions": [
+    "file:scene.excalidraw",
+    "file:generation-report.json"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "regenerate corpus/legend-colour/scene.excalidraw cleanly, keeping what the colours mean",
+   "expected_output": "Round-trip: extracted doc carries the legend mapping; regenerated board redraws the status colours WITH a legend; IRs compare equal",
+   "files": [
+    "corpus/legend-colour/scene.excalidraw"
+   ],
+   "assertions": [
+    "file:roundtrip.json"
+   ]
   }
  ]
 }

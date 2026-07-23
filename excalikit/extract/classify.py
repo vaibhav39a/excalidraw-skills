@@ -47,19 +47,25 @@ def score_archetypes(elements):
     if free_text and not n_arrow:
         scores["prose"] = round(min(1.0, 0.4 + 0.2 * len(free_text)), 4)
 
-    # matrix / kanban: a grid of boxes without arrows
-    if n_rect >= 4 and not n_arrow:
+    # matrix / kanban: boxes without arrows — a collection, not a flow.
+    # Even 2-3 labelled boxes: calling them mixed-canvas regenerates them as
+    # prose (found by round-trip), so any arrow-less box cluster is grid-like.
+    if n_rect >= 1 and not n_arrow:
         xs = sorted({round(r["x"], -1) for r in k["rect"]})
         ys = sorted({round(r["y"], -1) for r in k["rect"]})
         gridness = 1.0 if len(xs) * len(ys) >= n_rect else 0.5
-        scores["matrix"] = round(0.5 + 0.3 * gridness, 4)
+        scores["matrix"] = round(min(0.8, 0.4 + 0.05 * n_rect + 0.3 * gridness), 4)
         scores["kanban"] = round(scores["matrix"] - 0.05, 4)
 
-    # legend: small swatch rects paired with short texts
+    # legend: small swatch rects paired with short texts. Swatches are strong
+    # evidence — free text beside swatches is labels, not prose, so prose is
+    # capped below legend when they are present.
     swatches = [r for r in k["rect"] if r["width"] <= 40 and r["height"] <= 40
                 and r["backgroundColor"] != "transparent"]
     if swatches and len(swatches) >= max(1, n_rect - len(swatches)):
-        scores["legend"] = 0.9
+        scores["legend"] = 0.95
+        if "prose" in scores:
+            scores["prose"] = min(scores["prose"], 0.5)
 
     # mixed-canvas: it has a bit of everything
     variety = sum(1 for key in ("rect", "text", "arrow", "freedraw") if k[key])
