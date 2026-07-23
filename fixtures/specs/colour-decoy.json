@@ -1,0 +1,23 @@
+{
+ "name": "colour-decoy",
+ "family": "colour-decoy",
+ "seed": 53,
+ "split": "adversarial",
+ "degrade": false,
+ "questions": [
+  {
+   "q": "How many services are listed?",
+   "answer": "Six: Orders, Billing, Search, Auth, Email, Reports"
+  },
+  {
+   "q": "What does the colour of each service box mean?",
+   "answer": "the board does not say - no legend exists and colours show no consistent pattern",
+   "notStated": true
+  },
+  {
+   "q": "Which services are grouped together by colour?",
+   "answer": "the board does not say - colour carries no grouping here",
+   "notStated": true
+  }
+ ]
+}

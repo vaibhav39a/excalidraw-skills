@@ -1,0 +1,38 @@
+{
+ "colourRole": null,
+ "edges": [],
+ "elements": {},
+ "groups": [],
+ "legendElementIds": [],
+ "nodes": [
+  {
+   "bucket": "observed",
+   "id": "n1",
+   "text": "Request"
+  },
+  {
+   "bucket": "observed",
+   "id": "n3",
+   "text": "Queue"
+  },
+  {
+   "bucket": "observed",
+   "id": "n5",
+   "text": "Worker"
+  },
+  {
+   "bucket": "observed",
+   "id": "n8",
+   "text": "Retention notes\nkeep 30 days hot\narchive to cold after"
+  }
+ ],
+ "readingOrder": {
+  "regions": [],
+  "rule": null
+ },
+ "regions": [],
+ "source": {
+  "elementCount": 9,
+  "file": "mixed-canvas--implicit"
+ }
+}

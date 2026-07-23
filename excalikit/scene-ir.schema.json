@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vaibhav39a/excalidraw-skills/scene-ir.schema.json",
+  "title": "Scene IR",
+  "description": "The single contract between excalidraw extraction and generation. Carries no geometry. Every source element id appears in exactly one bucket (coverage invariant) — enforced by excalikit.ir.validate_ir, which needs the source scene's id set and therefore cannot be expressed as a self-contained schema constraint.",
+  "type": "object",
+  "required": ["source", "elements", "nodes", "edges", "regions", "groups", "readingOrder"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": ["file", "elementCount"],
+      "properties": {
+        "file": {"type": "string"},
+        "elementCount": {"type": "integer", "minimum": 0}
+      }
+    },
+    "elements": {
+      "type": "object",
+      "description": "element id -> bucket entry. Dict keys make double-bucketing impossible by construction; validate_ir checks the scene side of the invariant.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["bucket"],
+        "properties": {
+          "bucket": {"enum": ["observed", "inferred", "dropped"]},
+          "basis": {
+            "description": "Required for observed (explicit scene data) and inferred (judgement signal).",
+            "enum": [
+              "text", "startBinding", "endBinding", "containerId", "frameId", "groupIds", "legend",
+              "proximity", "alignment", "shared-fill", "colour-convention", "arrowhead-geometry",
+              "font-size", "canvas-order-fallback"
+            ]
+          },
+          "reason": {"type": "string", "description": "Required for dropped."},
+          "flagged": {"type": "boolean", "description": "True when the claim is surfaced in Needs review."}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "bucket"],
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string"},
+          "region": {"type": "string"},
+          "elementIds": {"type": "array", "items": {"type": "string"}},
+          "bucket": {"enum": ["observed", "inferred"]},
+          "basis": {"type": "string"},
+          "flagged": {"type": "boolean"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "bucket"],
+        "properties": {
+          "from": {"type": "string", "description": "node id"},
+          "to": {"type": "string", "description": "node id"},
+          "directed": {"type": "boolean", "default": true},
+          "elementIds": {"type": "array", "items": {"type": "string"}},
+          "bucket": {"enum": ["observed", "inferred"]},
+          "basis": {"type": "string"},
+          "flagged": {"type": "boolean"}
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "archetype", "bucket"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "archetype": {
+            "enum": [
+              "document-layout", "linear-flow", "layered-stack", "hub-and-spoke", "swimlanes",
+              "nested-containment", "state-machine", "tree", "matrix", "timeline", "kanban",
+              "mixed-canvas", "prose", "legend"
+            ]
+          },
+          "elementIds": {"type": "array", "items": {"type": "string"}},
+          "bucket": {"enum": ["observed", "inferred"]},
+          "basis": {"type": "string"},
+          "runnerUp": {
+            "type": "object",
+            "description": "Recorded when the top two archetype scores are close.",
+            "properties": {"archetype": {"type": "string"}, "margin": {"type": "number"}}
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "bucket"],
+        "properties": {
+          "id": {"type": "string"},
+          "memberNodeIds": {"type": "array", "items": {"type": "string"}},
+          "bucket": {"enum": ["observed", "inferred"]},
+          "basis": {"type": "string"}
+        }
+      }
+    },
+    "colourRole": {
+      "anyOf": [
+        {"type": "null"},
+        {"enum": ["category", "status", "grouping", "emphasis", "zone", "legend-declared", "decorative"]}
+      ],
+      "description": "decorative means colour carries no meaning and no colour-derived claim may exist."
+    },
+    "legendElementIds": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Must be non-empty when colourRole is legend-declared."
+    },
+    "readingOrder": {
+      "type": "object",
+      "required": ["rule", "regions"],
+      "properties": {
+        "rule": {
+          "anyOf": [
+            {"type": "null"},
+            {"enum": ["column-major", "row-major", "arrow-following", "top-to-bottom", "canvas-order-fallback"]}
+          ]
+        },
+        "regions": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "name": "legend-colour",
+ "family": "legend-colour",
+ "seed": 61,
+ "split": "clean",
+ "degrade": false,
+ "questions": [
+  {
+   "q": "What does a red box mean on this board?",
+   "answer": "Blocked - declared by the legend"
+  },
+  {
+   "q": "Which workstreams are blocked?",
+   "answer": "SSO and Audit log"
+  },
+  {
+   "q": "Which workstreams are done?",
+   "answer": "Login flow and Billing API"
+  },
+  {
+   "q": "Why is SSO blocked?",
+   "answer": "the board does not say",
+   "notStated": true
+  }
+ ]
+}

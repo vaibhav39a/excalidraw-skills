@@ -1,0 +1,26 @@
+{
+ "name": "nested-containment",
+ "family": "nested-containment",
+ "seed": 31,
+ "split": "clean",
+ "degrade": true,
+ "questions": [
+  {
+   "q": "Which components live inside the Platform container?",
+   "answer": "API Gateway and Store"
+  },
+  {
+   "q": "What does the Web App connect to?",
+   "answer": "The API Gateway"
+  },
+  {
+   "q": "Which container holds the Web App?",
+   "answer": "Clients"
+  },
+  {
+   "q": "What protocol does the Web App use to reach the API Gateway?",
+   "answer": "the board does not say",
+   "notStated": true
+  }
+ ]
+}
