@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Enforces harness.md Conventions: work lands on main only via a reviewed PR merge, never a
+# direct push. Blocks any local `git push` whose remote ref is refs/heads/main.
+#
+# Found live 2026-07-12: the AI pushed the gap #9 enforcement work directly to main (following
+# the *old* "harness/process housekeeping can land directly on main" allowance), which the user
+# then explicitly overrode. Prose alone didn't stop it the first time either -- same lesson as
+# gap #9, so this is a guard, not just an updated sentence.
+#
+# GitHub's own "Merge pull request" button is unaffected -- that happens server-side, no local
+# hook runs. This only stops a local `git push` targeting main directly.
+#
+# Escape hatch: `git push --no-verify` bypasses this deliberately, for the rare case a human
+# genuinely needs to (the AI should not use --no-verify unless explicitly asked).
+set -euo pipefail
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "pre-push blocked (harness.md Conventions):" >&2
+    echo "  Direct pushes to main are not allowed -- work lands on main only via a reviewed PR." >&2
+    echo "  Open a PR instead: scripts/pr-create.sh --base main --head <branch> --title ... --body-file ..." >&2
+    exit 1
+  fi
+done
+
+exit 0

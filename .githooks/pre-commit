@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Enforces harness.md Conventions: "Session logs commit on main only... never inside a
+# feature PR." task-timings.md/user-prompts.md are hook-appended every turn; committing them
+# mid-feature-branch pollutes PR diffs and causes merge conflicts on the append-only logs.
+#
+# This is a deterministic guard, not an AI-remembered rule — it fires for every commit
+# (Claude's or a human's), regardless of session/context state. See scripts/harness-check.sh
+# for the positive/negative-control tests that prove it actually catches breakage.
+#
+# Installed via: git config core.hooksPath .githooks
+# (session-start.sh self-heals this on every session start, so a fresh clone doesn't need a
+# manual setup step.)
+set -euo pipefail
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '')"
+[ "$branch" = "main" ] && exit 0
+
+# Merge commits legitimately carry main's already-committed log state onto a feature branch
+# (e.g. merging main in to pick up an unrelated fix) -- that's not "typing new log content on
+# a feature branch", it's inheriting content that was already valid on main. Exempt them.
+# (Found live: this exact hook blocked its own introducing merge commit on the branch that
+# built it, before this exemption existed.)
+git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 && exit 0
+
+offenders="$(git diff --cached --name-only | grep -E '^(task-timings\.md|user-prompts\.md)$' || true)"
+
+if [ -n "$offenders" ]; then
+  echo "pre-commit blocked (harness.md Conventions):" >&2
+  echo "  Session logs commit on 'main' only, never inside a feature branch." >&2
+  echo "  Staged log file(s) on branch '$branch':" >&2
+  printf '    - %s\n' $offenders >&2
+  echo "  Unstage them and commit the rest:" >&2
+  echo "    git restore --staged $offenders" >&2
+  exit 1
+fi
+
+exit 0
