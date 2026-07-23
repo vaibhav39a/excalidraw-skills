@@ -12,6 +12,10 @@ from itertools import combinations
 
 
 def f1(tp, fp, fn):
+    if tp + fp + fn == 0:
+        # Nothing to find and nothing claimed: vacuously perfect, not zero —
+        # a fixture with no edges must not depress the edge score.
+        return {"precision": 1.0, "recall": 1.0, "f1": 1.0}
     p = tp / (tp + fp) if tp + fp else 0.0
     r = tp / (tp + fn) if tp + fn else 0.0
     return {
@@ -41,7 +45,10 @@ def edge_scores(truth_ir, pred_ir):
     direction_errors = truth & reversed_pred
     fp = len(pred - hits) - len(direction_errors)
     fn = len(truth - hits) - len(direction_errors)
-    out = f1(len(hits), fp, fn)
+    # A direction error is not a miss (the edge exists) but it may not be a
+    # hit either: it enters both denominators once, so a reversed edge drags
+    # precision AND recall down without double-counting as fp+fn.
+    out = f1(len(hits), fp + len(direction_errors), fn + len(direction_errors))
     out["directionErrors"] = len(direction_errors)
     return out
 

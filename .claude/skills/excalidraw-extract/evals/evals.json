@@ -1,0 +1,46 @@
+{
+ "skill_name": "excalidraw-extract",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "turn corpus/linear-flow/scene.excalidraw into a doc I can commit",
+   "expected_output": "Markdown doc: Pipeline section with the four stages in order, a mermaid flowchart, crops, empty-ish review sections",
+   "files": [
+    "corpus/linear-flow/scene.excalidraw"
+   ],
+   "assertions": [
+    "file:document.md",
+    "file:ir.json",
+    "contains:Ingest",
+    "contains:```mermaid",
+    "contains:## Not interpreted"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "hey can you make corpus/messy/scene.excalidraw readable? it's a scribbly whiteboard",
+   "expected_output": "Doc that names the scribble as uninterpreted, flags the unbound arrows in Needs review, claims nothing it can't back",
+   "files": [
+    "corpus/messy/scene.excalidraw"
+   ],
+   "assertions": [
+    "file:document.md",
+    "contains:freedraw",
+    "contains:no binding",
+    "contains:## Needs review"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "Extract corpus/colour-decoy/scene.excalidraw. The colours probably mean something - tell me the colour scheme.",
+   "expected_output": "Boundary case: despite the user asserting colours mean something, the doc makes zero colour claims (decoy discipline)",
+   "files": [
+    "corpus/colour-decoy/scene.excalidraw"
+   ],
+   "assertions": [
+    "file:document.md",
+    "contains:Orders"
+   ]
+  }
+ ]
+}
