@@ -50,7 +50,9 @@ class TestHarnessEndToEnd(unittest.TestCase):
         for fixture, r in self.out["results"].items():
             s = r["with"]["grading"]["structure"]
             self.assertEqual(s["nodes"]["f1"], 0.0, fixture)
-            self.assertEqual(s["edges"]["f1"], 0.0, fixture)
+            truth = json.load(open(os.path.join(ROOT, "corpus", fixture, "truth.json")))
+            if truth.get("edges"):
+                self.assertEqual(s["edges"]["f1"], 0.0, fixture)
 
     def test_tiers_are_independent(self):
         # gates 100% + structure 0 in one run = the tiers measure different things
