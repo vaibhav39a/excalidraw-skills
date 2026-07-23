@@ -1,12 +1,15 @@
 ---
 name: excalidraw-extract
-description: Turn an Excalidraw board (.excalidraw or .excalidraw.svg) into a readable markdown document with region crops and a Scene IR. Use when the user wants a board extracted, converted, or documented — "turn this board into a doc", "make this whiteboard readable", "extract this excalidraw file".
+description: Convert between Excalidraw boards and markdown documents, both directions. Extract when the user wants a board turned into a doc — "make this whiteboard readable", "extract this excalidraw file". Generate when the user wants a document drawn as a board — "draw this doc as a diagram", "make an excalidraw from this markdown". Round-trip when they want a board regenerated cleanly.
 ---
 
 # excalidraw-extract
 
-Board → document. The document body carries only facts; judgement is confined,
-labelled, and flagged. Never claim overall accuracy.
+Board ↔ document. The document body carries only facts; judgement is confined,
+labelled, and flagged. Never claim overall accuracy. Two branches share one
+contract: extraction is lossy (coordinates die), generation is inventive
+(coordinates are created) — so round-trip comparison happens on the IR, never
+on geometry, and a green round-trip is a necessary condition, not proof.
 
 ## The contract (both this skill and any reader depend on it)
 
@@ -62,6 +65,43 @@ in one must exist in the other with the same bucket.
 
 Segmentation precedence, archetype→output mapping, and ordering rules:
 [references/extraction.md](references/extraction.md).
+
+## Generating a board from a document
+
+1. **Run the generation pipeline**:
+
+   ```bash
+   python3 -m excalikit.generate.pipeline <document.md> <outdir> [--seed N]
+   ```
+
+   It plans the document into an IR (mermaid and lists populate it directly;
+   prose-derived structure is marked inferred), lays it out deterministically,
+   and writes `scene.excalidraw` + `scene.excalidraw.svg` plus a
+   `generation-report.json` of quality checks, ambiguities, and content it
+   could not draw.
+
+2. **Never invent structure.** Two components named without a stated
+   relationship get NO edge. When the document admits more than one plausible
+   structure, report the alternatives — the report's `ambiguities` list is for
+   exactly that; relay it, don't resolve it silently.
+
+3. **Colour needs a legend.** Encoding meaning in colour without drawing a
+   legend produces a board this skill's own extractor cannot read back as
+   fact — the pipeline draws the legend automatically when the IR declares a
+   colour role; do not strip it.
+
+4. **Check the report.** `quality.passed` false means overlaps, escaped
+   labels, excessive crossings, or bounds problems — fix the document or file
+   the problem; do not ship a failing scene silently.
+
+Layout algorithms and their selection: [references/generate.md](references/generate.md).
+
+## Round-trip
+
+`python3 -m excalikit.generate.roundtrip <fixture-dir> <outdir>` runs
+board → doc → board → IR comparison, gated on structural pass. Read its
+caveat back to the user verbatim: equal IRs are a necessary condition, never
+evidence the interpretation was correct.
 
 ## Answering questions about a board
 

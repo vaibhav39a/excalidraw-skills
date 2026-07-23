@@ -179,14 +179,22 @@ def _comparable(ir):
     regions = sorted(
         (r.get("archetype", ""), tuple(sorted(region_members.get(r["id"], []))))
         for r in ir.get("regions", [])
+        # arrow-only / frame-only regions have no node content: structural
+        # noise for comparison purposes (a cross-region arrow's auto-region)
+        if region_members.get(r["id"])
     )
     region_arch = {r["id"]: r.get("archetype", "") for r in ir.get("regions", [])}
-    order = [region_arch.get(rid, rid) for rid in ir.get("readingOrder", {}).get("regions", [])]
+    order = [region_arch.get(rid, rid)
+             for rid in ir.get("readingOrder", {}).get("regions", [])
+             if region_members.get(rid)]
+    # decorative and None both mean "colour carries no meaning" — a regenerated
+    # board correctly drops decoy colours, and that must not read as a diff
+    role = ir.get("colourRole")
     return {
         "nodes": nodes,
         "edges": edges,
         "regions": regions,
-        "colourRole": ir.get("colourRole"),
+        "colourRole": None if role == "decorative" else role,
         "orderSequence": order,
     }
 

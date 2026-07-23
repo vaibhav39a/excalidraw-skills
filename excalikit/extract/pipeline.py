@@ -195,6 +195,15 @@ def extract(scene, source_name):
             f"Reading order for {rid}: no positional or arrow evidence distinguishes "
             "candidate orders; canvas order used as fallback.")
 
+    # legend-declared colour: stamp each node with its legend label so the
+    # value survives into the document and back through regeneration
+    if colour["role"] == "legend-declared":
+        mapping = colour["mapping"]
+        for node in ir["nodes"]:
+            el = by_id.get(node["elementIds"][0])
+            if el and el.get("backgroundColor") in mapping:
+                node["colourValue"] = mapping[el["backgroundColor"]]
+
     # --- colour claims
     if colour["role"] == "grouping":
         needs_review.append(
@@ -246,11 +255,25 @@ def render_document(ir, ctx, scene, source_name, crops_dir_rel="crops"):
         title = region.get("name") or f"Region {i}"
         lines += [f"## {i}. {title}", "",
                   f"![{title}]({crops_dir_rel}/{rid}.excalidraw.svg)", ""]
+        if region["archetype"] == "legend" and ctx["colour"].get("mapping"):
+            mapping_text = ", ".join(f"{fill} = {label}" for fill, label
+                                     in sorted(ctx["colour"]["mapping"].items()))
+            lines += [f"Colour (legend-declared): {mapping_text}", ""]
+        grid_like = region["archetype"] in ("matrix", "kanban")
         for n in sorted(nodes_by_region.get(rid, []),
                         key=lambda n: (by_id[n["elementIds"][0]]["y"],
                                        by_id[n["elementIds"][0]]["x"])):
-            for line in n["text"].split("\n"):
-                lines.append(line)
+            if grid_like:
+                # grid content is a collection, not prose — list items keep the
+                # archetype alive through the document (found by round-trip:
+                # paragraph-emitted grids regenerated as prose text)
+                suffix = f" ({n['colourValue']})" if n.get("colourValue") else ""
+                lines.append(f"- {n['text']}{suffix}")
+            else:
+                for line in n["text"].split("\n"):
+                    lines.append(line)
+                lines.append("")
+        if grid_like:
             lines.append("")
         if region["archetype"] in GRAPH_ARCHETYPES:
             region_nodes = [(n["id"], n["text"]) for n in nodes_by_region.get(rid, [])]
@@ -261,6 +284,21 @@ def render_document(ir, ctx, scene, source_name, crops_dir_rel="crops"):
                 mm = flowchart(region_nodes, region_edges)
                 validate(mm)
                 lines += ["```mermaid", mm, "```", ""]
+
+    # cross-region edges would otherwise vanish from the structural index —
+    # each region's mermaid only carries its internal edges. Found by
+    # round-trip: the Web App -> API Gateway arrow never survived regeneration.
+    node_region = {n["id"]: n["region"] for n in ir["nodes"]}
+    cross = [e for e in ir["edges"]
+             if node_region.get(e["from"]) != node_region.get(e["to"])]
+    if cross:
+        involved_ids = {e["from"] for e in cross} | {e["to"] for e in cross}
+        involved = [(n["id"], n["text"]) for n in ir["nodes"] if n["id"] in involved_ids]
+        mm = flowchart(involved, [(e["from"], e["to"]) for e in cross])
+        validate(mm)
+        lines += ["## Connections", "",
+                  "Edges crossing region boundaries:", "",
+                  "```mermaid", mm, "```", ""]
 
     lines += ["---", "", "## Inferred", ""]
     inferred_lines = []
@@ -290,10 +328,6 @@ def render_document(ir, ctx, scene, source_name, crops_dir_rel="crops"):
     lines += [f"- {item}" for item in ctx["needsReview"]] or ["- Nothing flagged."]
     lines += ["", "## Alternative readings", ""]
     lines += [f"- {item}" for item in ctx["alternatives"]] or ["- None close enough to report."]
-    if ctx["colour"]["role"] == "legend-declared":
-        mapping = ", ".join(f"{fill} = {label}"
-                            for fill, label in sorted(ctx["colour"]["mapping"].items()))
-        lines += ["", f"Colour (legend-declared): {mapping}."]
     lines.append("")
     return "\n".join(lines)
 
